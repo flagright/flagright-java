@@ -25,9 +25,9 @@ import org.jetbrains.annotations.NotNull;
 public final class TransactionEventMonitoringResult {
     private final String eventId;
 
-    private final Transaction transaction;
+    private final TransactionWithStatus transaction;
 
-    private final Optional<RuleAction> status;
+    private final RuleAction status;
 
     private final Optional<TransactionRiskScoringResult> riskScoreDetails;
 
@@ -39,8 +39,8 @@ public final class TransactionEventMonitoringResult {
 
     private TransactionEventMonitoringResult(
             String eventId,
-            Transaction transaction,
-            Optional<RuleAction> status,
+            TransactionWithStatus transaction,
+            RuleAction status,
             Optional<TransactionRiskScoringResult> riskScoreDetails,
             List<ExecutedRulesResult> executedRules,
             List<HitRulesDetails> hitRules,
@@ -60,12 +60,12 @@ public final class TransactionEventMonitoringResult {
     }
 
     @JsonProperty("transaction")
-    public Transaction getTransaction() {
+    public TransactionWithStatus getTransaction() {
         return transaction;
     }
 
     @JsonProperty("status")
-    public Optional<RuleAction> getStatus() {
+    public RuleAction getStatus() {
         return status;
     }
 
@@ -132,15 +132,15 @@ public final class TransactionEventMonitoringResult {
     }
 
     public interface TransactionStage {
-        _FinalStage transaction(@NotNull Transaction transaction);
+        StatusStage transaction(@NotNull TransactionWithStatus transaction);
+    }
+
+    public interface StatusStage {
+        _FinalStage status(@NotNull RuleAction status);
     }
 
     public interface _FinalStage {
         TransactionEventMonitoringResult build();
-
-        _FinalStage status(Optional<RuleAction> status);
-
-        _FinalStage status(RuleAction status);
 
         _FinalStage riskScoreDetails(Optional<TransactionRiskScoringResult> riskScoreDetails);
 
@@ -160,18 +160,18 @@ public final class TransactionEventMonitoringResult {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements EventIdStage, TransactionStage, _FinalStage {
+    public static final class Builder implements EventIdStage, TransactionStage, StatusStage, _FinalStage {
         private String eventId;
 
-        private Transaction transaction;
+        private TransactionWithStatus transaction;
+
+        private RuleAction status;
 
         private List<HitRulesDetails> hitRules = new ArrayList<>();
 
         private List<ExecutedRulesResult> executedRules = new ArrayList<>();
 
         private Optional<TransactionRiskScoringResult> riskScoreDetails = Optional.empty();
-
-        private Optional<RuleAction> status = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -198,8 +198,15 @@ public final class TransactionEventMonitoringResult {
 
         @java.lang.Override
         @JsonSetter("transaction")
-        public _FinalStage transaction(@NotNull Transaction transaction) {
+        public StatusStage transaction(@NotNull TransactionWithStatus transaction) {
             this.transaction = Objects.requireNonNull(transaction, "transaction must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("status")
+        public _FinalStage status(@NotNull RuleAction status) {
+            this.status = Objects.requireNonNull(status, "status must not be null");
             return this;
         }
 
@@ -269,19 +276,6 @@ public final class TransactionEventMonitoringResult {
         @JsonSetter(value = "riskScoreDetails", nulls = Nulls.SKIP)
         public _FinalStage riskScoreDetails(Optional<TransactionRiskScoringResult> riskScoreDetails) {
             this.riskScoreDetails = riskScoreDetails;
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage status(RuleAction status) {
-            this.status = Optional.ofNullable(status);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "status", nulls = Nulls.SKIP)
-        public _FinalStage status(Optional<RuleAction> status) {
-            this.status = status;
             return this;
         }
 
