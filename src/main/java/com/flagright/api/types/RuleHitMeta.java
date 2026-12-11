@@ -29,6 +29,8 @@ public final class RuleHitMeta {
 
     private final Optional<Boolean> isOngoingScreeningHit;
 
+    private final Optional<Map<String, ListItem>> matched314AListItems;
+
     private final Map<String, Object> additionalProperties;
 
     private RuleHitMeta(
@@ -36,11 +38,13 @@ public final class RuleHitMeta {
             Optional<FalsePositiveDetails> falsePositiveDetails,
             Optional<List<SanctionsDetails>> sanctionsDetails,
             Optional<Boolean> isOngoingScreeningHit,
+            Optional<Map<String, ListItem>> matched314AListItems,
             Map<String, Object> additionalProperties) {
         this.hitDirections = hitDirections;
         this.falsePositiveDetails = falsePositiveDetails;
         this.sanctionsDetails = sanctionsDetails;
         this.isOngoingScreeningHit = isOngoingScreeningHit;
+        this.matched314AListItems = matched314AListItems;
         this.additionalProperties = additionalProperties;
     }
 
@@ -64,6 +68,11 @@ public final class RuleHitMeta {
         return isOngoingScreeningHit;
     }
 
+    @JsonProperty("matched314aListItems")
+    public Optional<Map<String, ListItem>> getMatched314AListItems() {
+        return matched314AListItems;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -79,13 +88,18 @@ public final class RuleHitMeta {
         return hitDirections.equals(other.hitDirections)
                 && falsePositiveDetails.equals(other.falsePositiveDetails)
                 && sanctionsDetails.equals(other.sanctionsDetails)
-                && isOngoingScreeningHit.equals(other.isOngoingScreeningHit);
+                && isOngoingScreeningHit.equals(other.isOngoingScreeningHit)
+                && matched314AListItems.equals(other.matched314AListItems);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.hitDirections, this.falsePositiveDetails, this.sanctionsDetails, this.isOngoingScreeningHit);
+                this.hitDirections,
+                this.falsePositiveDetails,
+                this.sanctionsDetails,
+                this.isOngoingScreeningHit,
+                this.matched314AListItems);
     }
 
     @java.lang.Override
@@ -107,6 +121,8 @@ public final class RuleHitMeta {
 
         private Optional<Boolean> isOngoingScreeningHit = Optional.empty();
 
+        private Optional<Map<String, ListItem>> matched314AListItems = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -117,6 +133,7 @@ public final class RuleHitMeta {
             falsePositiveDetails(other.getFalsePositiveDetails());
             sanctionsDetails(other.getSanctionsDetails());
             isOngoingScreeningHit(other.getIsOngoingScreeningHit());
+            matched314AListItems(other.getMatched314AListItems());
             return this;
         }
 
@@ -164,9 +181,25 @@ public final class RuleHitMeta {
             return this;
         }
 
+        @JsonSetter(value = "matched314aListItems", nulls = Nulls.SKIP)
+        public Builder matched314AListItems(Optional<Map<String, ListItem>> matched314AListItems) {
+            this.matched314AListItems = matched314AListItems;
+            return this;
+        }
+
+        public Builder matched314AListItems(Map<String, ListItem> matched314AListItems) {
+            this.matched314AListItems = Optional.ofNullable(matched314AListItems);
+            return this;
+        }
+
         public RuleHitMeta build() {
             return new RuleHitMeta(
-                    hitDirections, falsePositiveDetails, sanctionsDetails, isOngoingScreeningHit, additionalProperties);
+                    hitDirections,
+                    falsePositiveDetails,
+                    sanctionsDetails,
+                    isOngoingScreeningHit,
+                    matched314AListItems,
+                    additionalProperties);
         }
     }
 }

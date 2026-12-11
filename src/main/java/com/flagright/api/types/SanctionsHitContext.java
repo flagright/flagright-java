@@ -41,6 +41,14 @@ public final class SanctionsHitContext {
 
     private final Optional<String> paymentMethodId;
 
+    private final Optional<String> shareholderId;
+
+    private final Optional<String> directorId;
+
+    private final Optional<String> associatedPartyId;
+
+    private final Optional<String> businessPartnerId;
+
     private final Map<String, Object> additionalProperties;
 
     private SanctionsHitContext(
@@ -54,6 +62,10 @@ public final class SanctionsHitContext {
             Optional<Integer> yearOfBirth,
             Optional<String> searchTerm,
             Optional<String> paymentMethodId,
+            Optional<String> shareholderId,
+            Optional<String> directorId,
+            Optional<String> associatedPartyId,
+            Optional<String> businessPartnerId,
             Map<String, Object> additionalProperties) {
         this.entity = entity;
         this.entityType = entityType;
@@ -65,6 +77,10 @@ public final class SanctionsHitContext {
         this.yearOfBirth = yearOfBirth;
         this.searchTerm = searchTerm;
         this.paymentMethodId = paymentMethodId;
+        this.shareholderId = shareholderId;
+        this.directorId = directorId;
+        this.associatedPartyId = associatedPartyId;
+        this.businessPartnerId = businessPartnerId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -118,6 +134,38 @@ public final class SanctionsHitContext {
         return paymentMethodId;
     }
 
+    /**
+     * @return ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+     */
+    @JsonProperty("shareholderId")
+    public Optional<String> getShareholderId() {
+        return shareholderId;
+    }
+
+    /**
+     * @return ID (userId) of the director the hit was raised on. Set only for hits on directors (person or company; name, alias or address) that have a userId.
+     */
+    @JsonProperty("directorId")
+    public Optional<String> getDirectorId() {
+        return directorId;
+    }
+
+    /**
+     * @return ID (userId) of the associated party the hit was raised on. Set only for hits on associated parties (person or company; name, alias or address) that have a userId.
+     */
+    @JsonProperty("associatedPartyId")
+    public Optional<String> getAssociatedPartyId() {
+        return associatedPartyId;
+    }
+
+    /**
+     * @return ID (userId) of the business partner the hit was raised on. Set only for hits on business partners (name, alias or address) that have a userId.
+     */
+    @JsonProperty("businessPartnerId")
+    public Optional<String> getBusinessPartnerId() {
+        return businessPartnerId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -139,7 +187,11 @@ public final class SanctionsHitContext {
                 && iban.equals(other.iban)
                 && yearOfBirth.equals(other.yearOfBirth)
                 && searchTerm.equals(other.searchTerm)
-                && paymentMethodId.equals(other.paymentMethodId);
+                && paymentMethodId.equals(other.paymentMethodId)
+                && shareholderId.equals(other.shareholderId)
+                && directorId.equals(other.directorId)
+                && associatedPartyId.equals(other.associatedPartyId)
+                && businessPartnerId.equals(other.businessPartnerId);
     }
 
     @java.lang.Override
@@ -154,7 +206,11 @@ public final class SanctionsHitContext {
                 this.iban,
                 this.yearOfBirth,
                 this.searchTerm,
-                this.paymentMethodId);
+                this.paymentMethodId,
+                this.shareholderId,
+                this.directorId,
+                this.associatedPartyId,
+                this.businessPartnerId);
     }
 
     @java.lang.Override
@@ -210,11 +266,35 @@ public final class SanctionsHitContext {
         _FinalStage paymentMethodId(Optional<String> paymentMethodId);
 
         _FinalStage paymentMethodId(String paymentMethodId);
+
+        _FinalStage shareholderId(Optional<String> shareholderId);
+
+        _FinalStage shareholderId(String shareholderId);
+
+        _FinalStage directorId(Optional<String> directorId);
+
+        _FinalStage directorId(String directorId);
+
+        _FinalStage associatedPartyId(Optional<String> associatedPartyId);
+
+        _FinalStage associatedPartyId(String associatedPartyId);
+
+        _FinalStage businessPartnerId(Optional<String> businessPartnerId);
+
+        _FinalStage businessPartnerId(String businessPartnerId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements EntityStage, _FinalStage {
         private SanctionsScreeningEntity entity;
+
+        private Optional<String> businessPartnerId = Optional.empty();
+
+        private Optional<String> associatedPartyId = Optional.empty();
+
+        private Optional<String> directorId = Optional.empty();
+
+        private Optional<String> shareholderId = Optional.empty();
 
         private Optional<String> paymentMethodId = Optional.empty();
 
@@ -251,6 +331,10 @@ public final class SanctionsHitContext {
             yearOfBirth(other.getYearOfBirth());
             searchTerm(other.getSearchTerm());
             paymentMethodId(other.getPaymentMethodId());
+            shareholderId(other.getShareholderId());
+            directorId(other.getDirectorId());
+            associatedPartyId(other.getAssociatedPartyId());
+            businessPartnerId(other.getBusinessPartnerId());
             return this;
         }
 
@@ -258,6 +342,74 @@ public final class SanctionsHitContext {
         @JsonSetter("entity")
         public _FinalStage entity(@NotNull SanctionsScreeningEntity entity) {
             this.entity = Objects.requireNonNull(entity, "entity must not be null");
+            return this;
+        }
+
+        /**
+         * <p>ID (userId) of the business partner the hit was raised on. Set only for hits on business partners (name, alias or address) that have a userId.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessPartnerId(String businessPartnerId) {
+            this.businessPartnerId = Optional.ofNullable(businessPartnerId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "businessPartnerId", nulls = Nulls.SKIP)
+        public _FinalStage businessPartnerId(Optional<String> businessPartnerId) {
+            this.businessPartnerId = businessPartnerId;
+            return this;
+        }
+
+        /**
+         * <p>ID (userId) of the associated party the hit was raised on. Set only for hits on associated parties (person or company; name, alias or address) that have a userId.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage associatedPartyId(String associatedPartyId) {
+            this.associatedPartyId = Optional.ofNullable(associatedPartyId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "associatedPartyId", nulls = Nulls.SKIP)
+        public _FinalStage associatedPartyId(Optional<String> associatedPartyId) {
+            this.associatedPartyId = associatedPartyId;
+            return this;
+        }
+
+        /**
+         * <p>ID (userId) of the director the hit was raised on. Set only for hits on directors (person or company; name, alias or address) that have a userId.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage directorId(String directorId) {
+            this.directorId = Optional.ofNullable(directorId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "directorId", nulls = Nulls.SKIP)
+        public _FinalStage directorId(Optional<String> directorId) {
+            this.directorId = directorId;
+            return this;
+        }
+
+        /**
+         * <p>ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage shareholderId(String shareholderId) {
+            this.shareholderId = Optional.ofNullable(shareholderId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "shareholderId", nulls = Nulls.SKIP)
+        public _FinalStage shareholderId(Optional<String> shareholderId) {
+            this.shareholderId = shareholderId;
             return this;
         }
 
@@ -391,6 +543,10 @@ public final class SanctionsHitContext {
                     yearOfBirth,
                     searchTerm,
                     paymentMethodId,
+                    shareholderId,
+                    directorId,
+                    associatedPartyId,
+                    businessPartnerId,
                     additionalProperties);
         }
     }

@@ -38,6 +38,8 @@ public final class LegalEntityWithRole {
 
     private final Optional<List<PepStatus>> pepStatus;
 
+    private final Optional<String> userId;
+
     private final String role;
 
     private final Map<String, Object> additionalProperties;
@@ -51,6 +53,7 @@ public final class LegalEntityWithRole {
             Optional<ContactDetails> contactDetails,
             Optional<List<Tag>> tags,
             Optional<List<PepStatus>> pepStatus,
+            Optional<String> userId,
             String role,
             Map<String, Object> additionalProperties) {
         this.companyGeneralDetails = companyGeneralDetails;
@@ -61,6 +64,7 @@ public final class LegalEntityWithRole {
         this.contactDetails = contactDetails;
         this.tags = tags;
         this.pepStatus = pepStatus;
+        this.userId = userId;
         this.role = role;
         this.additionalProperties = additionalProperties;
     }
@@ -108,6 +112,14 @@ public final class LegalEntityWithRole {
         return pepStatus;
     }
 
+    /**
+     * @return Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company
+     */
+    @JsonProperty("userId")
+    public Optional<String> getUserId() {
+        return userId;
+    }
+
     @JsonProperty("role")
     public String getRole() {
         return role;
@@ -133,6 +145,7 @@ public final class LegalEntityWithRole {
                 && contactDetails.equals(other.contactDetails)
                 && tags.equals(other.tags)
                 && pepStatus.equals(other.pepStatus)
+                && userId.equals(other.userId)
                 && role.equals(other.role);
     }
 
@@ -147,6 +160,7 @@ public final class LegalEntityWithRole {
                 this.contactDetails,
                 this.tags,
                 this.pepStatus,
+                this.userId,
                 this.role);
     }
 
@@ -199,6 +213,10 @@ public final class LegalEntityWithRole {
         _FinalStage pepStatus(Optional<List<PepStatus>> pepStatus);
 
         _FinalStage pepStatus(List<PepStatus> pepStatus);
+
+        _FinalStage userId(Optional<String> userId);
+
+        _FinalStage userId(String userId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -206,6 +224,8 @@ public final class LegalEntityWithRole {
         private CompanyGeneralDetails companyGeneralDetails;
 
         private String role;
+
+        private Optional<String> userId = Optional.empty();
 
         private Optional<List<PepStatus>> pepStatus = Optional.empty();
 
@@ -236,6 +256,7 @@ public final class LegalEntityWithRole {
             contactDetails(other.getContactDetails());
             tags(other.getTags());
             pepStatus(other.getPepStatus());
+            userId(other.getUserId());
             role(other.getRole());
             return this;
         }
@@ -252,6 +273,23 @@ public final class LegalEntityWithRole {
         @JsonSetter("role")
         public _FinalStage role(@NotNull String role) {
             this.role = Objects.requireNonNull(role, "role must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userId(String userId) {
+            this.userId = Optional.ofNullable(userId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "userId", nulls = Nulls.SKIP)
+        public _FinalStage userId(Optional<String> userId) {
+            this.userId = userId;
             return this;
         }
 
@@ -361,6 +399,7 @@ public final class LegalEntityWithRole {
                     contactDetails,
                     tags,
                     pepStatus,
+                    userId,
                     role,
                     additionalProperties);
         }

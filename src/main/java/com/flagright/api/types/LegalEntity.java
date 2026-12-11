@@ -38,6 +38,8 @@ public final class LegalEntity {
 
     private final Optional<List<PepStatus>> pepStatus;
 
+    private final Optional<String> userId;
+
     private final Map<String, Object> additionalProperties;
 
     private LegalEntity(
@@ -49,6 +51,7 @@ public final class LegalEntity {
             Optional<ContactDetails> contactDetails,
             Optional<List<Tag>> tags,
             Optional<List<PepStatus>> pepStatus,
+            Optional<String> userId,
             Map<String, Object> additionalProperties) {
         this.companyGeneralDetails = companyGeneralDetails;
         this.companyFinancialDetails = companyFinancialDetails;
@@ -58,6 +61,7 @@ public final class LegalEntity {
         this.contactDetails = contactDetails;
         this.tags = tags;
         this.pepStatus = pepStatus;
+        this.userId = userId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -104,6 +108,14 @@ public final class LegalEntity {
         return pepStatus;
     }
 
+    /**
+     * @return Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company
+     */
+    @JsonProperty("userId")
+    public Optional<String> getUserId() {
+        return userId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -123,7 +135,8 @@ public final class LegalEntity {
                 && sourceOfFunds.equals(other.sourceOfFunds)
                 && contactDetails.equals(other.contactDetails)
                 && tags.equals(other.tags)
-                && pepStatus.equals(other.pepStatus);
+                && pepStatus.equals(other.pepStatus)
+                && userId.equals(other.userId);
     }
 
     @java.lang.Override
@@ -136,7 +149,8 @@ public final class LegalEntity {
                 this.sourceOfFunds,
                 this.contactDetails,
                 this.tags,
-                this.pepStatus);
+                this.pepStatus,
+                this.userId);
     }
 
     @java.lang.Override
@@ -184,11 +198,17 @@ public final class LegalEntity {
         _FinalStage pepStatus(Optional<List<PepStatus>> pepStatus);
 
         _FinalStage pepStatus(List<PepStatus> pepStatus);
+
+        _FinalStage userId(Optional<String> userId);
+
+        _FinalStage userId(String userId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements CompanyGeneralDetailsStage, _FinalStage {
         private CompanyGeneralDetails companyGeneralDetails;
+
+        private Optional<String> userId = Optional.empty();
 
         private Optional<List<PepStatus>> pepStatus = Optional.empty();
 
@@ -219,6 +239,7 @@ public final class LegalEntity {
             contactDetails(other.getContactDetails());
             tags(other.getTags());
             pepStatus(other.getPepStatus());
+            userId(other.getUserId());
             return this;
         }
 
@@ -227,6 +248,23 @@ public final class LegalEntity {
         public _FinalStage companyGeneralDetails(@NotNull CompanyGeneralDetails companyGeneralDetails) {
             this.companyGeneralDetails =
                     Objects.requireNonNull(companyGeneralDetails, "companyGeneralDetails must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userId(String userId) {
+            this.userId = Optional.ofNullable(userId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "userId", nulls = Nulls.SKIP)
+        public _FinalStage userId(Optional<String> userId) {
+            this.userId = userId;
             return this;
         }
 
@@ -336,6 +374,7 @@ public final class LegalEntity {
                     contactDetails,
                     tags,
                     pepStatus,
+                    userId,
                     additionalProperties);
         }
     }
