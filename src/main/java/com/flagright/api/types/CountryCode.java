@@ -554,7 +554,15 @@ public enum CountryCode {
 
     XZ("XZ"),
 
-    NOT_APPLICABLE("N/A");
+    NOT_APPLICABLE("N/A"),
+
+    XXA("XXA"),
+
+    XXB("XXB"),
+
+    XXC("XXC"),
+
+    XXX("XXX");
 
     private final String value;
 

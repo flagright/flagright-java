@@ -135,7 +135,7 @@ public final class SanctionsHitContext {
     }
 
     /**
-     * @return ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+     * @return ID (userId) of the shareholder the hit was raised on. Set only for hits on shareholders (person or company; name, alias or address) that have a userId.
      */
     @JsonProperty("shareholderId")
     public Optional<String> getShareholderId() {
@@ -397,7 +397,7 @@ public final class SanctionsHitContext {
         }
 
         /**
-         * <p>ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.</p>
+         * <p>ID (userId) of the shareholder the hit was raised on. Set only for hits on shareholders (person or company; name, alias or address) that have a userId.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
