@@ -341,10 +341,32 @@ public class RawBatchClient {
         }
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createConsumerUsers(UserBatchRequest request) {
         return createConsumerUsers(request, null);
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createConsumerUsers(
             UserBatchRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
@@ -493,10 +515,32 @@ public class RawBatchClient {
         }
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createBusinessUsers(BusinessBatchRequest request) {
         return createBusinessUsers(request, null);
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createBusinessUsers(
             BusinessBatchRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
@@ -645,10 +689,30 @@ public class RawBatchClient {
         }
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createConsumerUserEvents(ConsumerUserEventBatchRequest request) {
         return createConsumerUserEvents(request, null);
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createConsumerUserEvents(
             ConsumerUserEventBatchRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
@@ -798,10 +862,30 @@ public class RawBatchClient {
         }
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createBusinessUserEvents(BusinessUserEventBatchRequest request) {
         return createBusinessUserEvents(request, null);
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public FlagrightHttpResponse<BatchResponse> createBusinessUserEvents(
             BusinessUserEventBatchRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())

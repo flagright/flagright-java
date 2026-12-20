@@ -34,7 +34,7 @@ public final class LegalDocument {
 
     private final Optional<List<Tag>> tags;
 
-    private final Optional<ConsumerName> nameOnDocument;
+    private final Optional<Object> nameOnDocument;
 
     private final Optional<String> documentIssuedState;
 
@@ -47,7 +47,7 @@ public final class LegalDocument {
             Optional<Double> documentExpirationDate,
             Optional<CountryCode> documentIssuedCountry,
             Optional<List<Tag>> tags,
-            Optional<ConsumerName> nameOnDocument,
+            Optional<Object> nameOnDocument,
             Optional<String> documentIssuedState,
             Map<String, Object> additionalProperties) {
         this.documentType = documentType;
@@ -107,7 +107,7 @@ public final class LegalDocument {
     }
 
     @JsonProperty("nameOnDocument")
-    public Optional<ConsumerName> getNameOnDocument() {
+    public Optional<Object> getNameOnDocument() {
         return nameOnDocument;
     }
 
@@ -192,9 +192,9 @@ public final class LegalDocument {
 
         _FinalStage tags(List<Tag> tags);
 
-        _FinalStage nameOnDocument(Optional<ConsumerName> nameOnDocument);
+        _FinalStage nameOnDocument(Optional<Object> nameOnDocument);
 
-        _FinalStage nameOnDocument(ConsumerName nameOnDocument);
+        _FinalStage nameOnDocument(Object nameOnDocument);
 
         _FinalStage documentIssuedState(Optional<String> documentIssuedState);
 
@@ -209,7 +209,7 @@ public final class LegalDocument {
 
         private Optional<String> documentIssuedState = Optional.empty();
 
-        private Optional<ConsumerName> nameOnDocument = Optional.empty();
+        private Optional<Object> nameOnDocument = Optional.empty();
 
         private Optional<List<Tag>> tags = Optional.empty();
 
@@ -277,14 +277,14 @@ public final class LegalDocument {
         }
 
         @java.lang.Override
-        public _FinalStage nameOnDocument(ConsumerName nameOnDocument) {
+        public _FinalStage nameOnDocument(Object nameOnDocument) {
             this.nameOnDocument = Optional.ofNullable(nameOnDocument);
             return this;
         }
 
         @java.lang.Override
         @JsonSetter(value = "nameOnDocument", nulls = Nulls.SKIP)
-        public _FinalStage nameOnDocument(Optional<ConsumerName> nameOnDocument) {
+        public _FinalStage nameOnDocument(Optional<Object> nameOnDocument) {
             this.nameOnDocument = nameOnDocument;
             return this;
         }

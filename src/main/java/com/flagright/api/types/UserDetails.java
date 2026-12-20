@@ -21,7 +21,7 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UserDetails.Builder.class)
 public final class UserDetails {
-    private final Optional<ConsumerName> name;
+    private final Optional<Object> name;
 
     private final Optional<String> dateOfBirth;
 
@@ -48,7 +48,7 @@ public final class UserDetails {
     private final Map<String, Object> additionalProperties;
 
     private UserDetails(
-            Optional<ConsumerName> name,
+            Optional<Object> name,
             Optional<String> dateOfBirth,
             Optional<String> userCategory,
             Optional<CountryCode> countryOfResidence,
@@ -77,7 +77,7 @@ public final class UserDetails {
     }
 
     @JsonProperty("name")
-    public Optional<ConsumerName> getName() {
+    public Optional<Object> getName() {
         return name;
     }
 
@@ -205,7 +205,7 @@ public final class UserDetails {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<ConsumerName> name = Optional.empty();
+        private Optional<Object> name = Optional.empty();
 
         private Optional<String> dateOfBirth = Optional.empty();
 
@@ -251,12 +251,12 @@ public final class UserDetails {
         }
 
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
-        public Builder name(Optional<ConsumerName> name) {
+        public Builder name(Optional<Object> name) {
             this.name = name;
             return this;
         }
 
-        public Builder name(ConsumerName name) {
+        public Builder name(Object name) {
             this.name = Optional.ofNullable(name);
             return this;
         }

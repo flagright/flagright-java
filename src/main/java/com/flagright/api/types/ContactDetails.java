@@ -31,7 +31,7 @@ public final class ContactDetails {
 
     private final Optional<List<Address>> addresses;
 
-    private final Optional<ConsumerName> name;
+    private final Optional<Object> name;
 
     private final Optional<List<Tag>> tags;
 
@@ -43,7 +43,7 @@ public final class ContactDetails {
             Optional<List<String>> faxNumbers,
             Optional<List<String>> websites,
             Optional<List<Address>> addresses,
-            Optional<ConsumerName> name,
+            Optional<Object> name,
             Optional<List<Tag>> tags,
             Map<String, Object> additionalProperties) {
         this.emailIds = emailIds;
@@ -97,7 +97,7 @@ public final class ContactDetails {
     }
 
     @JsonProperty("name")
-    public Optional<ConsumerName> getName() {
+    public Optional<Object> getName() {
         return name;
     }
 
@@ -163,7 +163,7 @@ public final class ContactDetails {
 
         private Optional<List<Address>> addresses = Optional.empty();
 
-        private Optional<ConsumerName> name = Optional.empty();
+        private Optional<Object> name = Optional.empty();
 
         private Optional<List<Tag>> tags = Optional.empty();
 
@@ -239,12 +239,12 @@ public final class ContactDetails {
         }
 
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
-        public Builder name(Optional<ConsumerName> name) {
+        public Builder name(Optional<Object> name) {
             this.name = name;
             return this;
         }
 
-        public Builder name(ConsumerName name) {
+        public Builder name(Object name) {
             this.name = Optional.ofNullable(name);
             return this;
         }

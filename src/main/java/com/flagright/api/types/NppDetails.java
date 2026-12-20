@@ -25,7 +25,7 @@ public final class NppDetails {
 
     private final Optional<String> accountNumber;
 
-    private final Optional<ConsumerName> name;
+    private final Optional<Object> name;
 
     private final Optional<String> emailId;
 
@@ -70,7 +70,7 @@ public final class NppDetails {
     private NppDetails(
             Optional<CounterpartyType> counterpartyType,
             Optional<String> accountNumber,
-            Optional<ConsumerName> name,
+            Optional<Object> name,
             Optional<String> emailId,
             Optional<String> contactNumber,
             Optional<String> bsb,
@@ -130,7 +130,7 @@ public final class NppDetails {
     }
 
     @JsonProperty("name")
-    public Optional<ConsumerName> getName() {
+    public Optional<Object> getName() {
         return name;
     }
 
@@ -355,7 +355,7 @@ public final class NppDetails {
 
         private Optional<String> accountNumber = Optional.empty();
 
-        private Optional<ConsumerName> name = Optional.empty();
+        private Optional<Object> name = Optional.empty();
 
         private Optional<String> emailId = Optional.empty();
 
@@ -449,12 +449,12 @@ public final class NppDetails {
         }
 
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
-        public Builder name(Optional<ConsumerName> name) {
+        public Builder name(Optional<Object> name) {
             this.name = name;
             return this;
         }
 
-        public Builder name(ConsumerName name) {
+        public Builder name(Object name) {
             this.name = Optional.ofNullable(name);
             return this;
         }

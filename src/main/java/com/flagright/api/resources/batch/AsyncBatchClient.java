@@ -91,10 +91,32 @@ public class AsyncBatchClient {
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createConsumerUsers(UserBatchRequest request) {
         return this.rawClient.createConsumerUsers(request).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createConsumerUsers(
             UserBatchRequest request, RequestOptions requestOptions) {
         return this.rawClient.createConsumerUsers(request, requestOptions).thenApply(response -> response.body());
@@ -114,10 +136,32 @@ public class AsyncBatchClient {
         return this.rawClient.getConsumerUsers(batchId, request, requestOptions).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createBusinessUsers(BusinessBatchRequest request) {
         return this.rawClient.createBusinessUsers(request).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user that fails validation is not created. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>DUPLICATE_ID_IN_BATCH</code>: The same <code>userId</code> appears more than once in the batch.</li>
+     * <li><code>ID_ALREADY_EXISTS</code>: A user with this <code>userId</code> already exists. Use a user event to update it.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the user could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: A minimum transaction limit is greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createBusinessUsers(
             BusinessBatchRequest request, RequestOptions requestOptions) {
         return this.rawClient.createBusinessUsers(request, requestOptions).thenApply(response -> response.body());
@@ -137,10 +181,30 @@ public class AsyncBatchClient {
         return this.rawClient.getBusinessUsers(batchId, request, requestOptions).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createConsumerUserEvents(ConsumerUserEventBatchRequest request) {
         return this.rawClient.createConsumerUserEvents(request).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createConsumerUserEvents(
             ConsumerUserEventBatchRequest request, RequestOptions requestOptions) {
         return this.rawClient.createConsumerUserEvents(request, requestOptions).thenApply(response -> response.body());
@@ -162,10 +226,30 @@ public class AsyncBatchClient {
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createBusinessUserEvents(BusinessUserEventBatchRequest request) {
         return this.rawClient.createBusinessUserEvents(request).thenApply(response -> response.body());
     }
 
+    /**
+     * <h3>Failure reason codes</h3>
+     * A user event that fails validation is not applied. It is returned in <code>failedRecords</code> with one of these <code>reasonCode</code> values. The checks run in this order and the first failure is returned:
+     * <ul>
+     * <li><code>ID_NOT_FOUND</code>: No user exists with the event's <code>userId</code>.</li>
+     * <li><code>RELATED_ID_NOT_FOUND</code>: The updated <code>linkedEntities.parentUserId</code> refers to a user that does not exist.</li>
+     * <li><code>ATTACHMENT_NOT_FOUND</code>: An attachment on the event could not be found.</li>
+     * <li><code>INVALID_TRANSACTION_LIMITS</code>: After the event, a minimum transaction limit of the user would be greater than its maximum limit.</li>
+     * </ul>
+     */
     public CompletableFuture<BatchResponse> createBusinessUserEvents(
             BusinessUserEventBatchRequest request, RequestOptions requestOptions) {
         return this.rawClient.createBusinessUserEvents(request, requestOptions).thenApply(response -> response.body());

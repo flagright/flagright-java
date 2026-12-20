@@ -35,7 +35,7 @@ public final class CardDetails {
 
     private final Optional<Boolean> _3DsDone;
 
-    private final Optional<ConsumerName> nameOnCard;
+    private final Optional<Object> nameOnCard;
 
     private final Optional<CardExpiry> cardExpiry;
 
@@ -87,7 +87,7 @@ public final class CardDetails {
             Optional<CountryCode> cardIssuedCountry,
             Optional<String> transactionReferenceField,
             Optional<Boolean> _3DsDone,
-            Optional<ConsumerName> nameOnCard,
+            Optional<Object> nameOnCard,
             Optional<CardExpiry> cardExpiry,
             Optional<PosDetails> posDetails,
             Optional<String> cardLast4Digits,
@@ -185,7 +185,7 @@ public final class CardDetails {
     }
 
     @JsonProperty("nameOnCard")
-    public Optional<ConsumerName> getNameOnCard() {
+    public Optional<Object> getNameOnCard() {
         return nameOnCard;
     }
 
@@ -410,7 +410,7 @@ public final class CardDetails {
 
         private Optional<Boolean> _3DsDone = Optional.empty();
 
-        private Optional<ConsumerName> nameOnCard = Optional.empty();
+        private Optional<Object> nameOnCard = Optional.empty();
 
         private Optional<CardExpiry> cardExpiry = Optional.empty();
 
@@ -567,12 +567,12 @@ public final class CardDetails {
         }
 
         @JsonSetter(value = "nameOnCard", nulls = Nulls.SKIP)
-        public Builder nameOnCard(Optional<ConsumerName> nameOnCard) {
+        public Builder nameOnCard(Optional<Object> nameOnCard) {
             this.nameOnCard = nameOnCard;
             return this;
         }
 
-        public Builder nameOnCard(ConsumerName nameOnCard) {
+        public Builder nameOnCard(Object nameOnCard) {
             this.nameOnCard = Optional.ofNullable(nameOnCard);
             return this;
         }
